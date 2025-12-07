@@ -1,0 +1,54 @@
+.TH WITH 1 "2024" "with 1.0.0" "User Commands"
+.SH NAME
+with \- execute commands with a prefix
+.SH SYNOPSIS
+.B with
+.I prefix
+.RI [ args... ]
+.br
+.B with
+.RB { \-h | \-\-help }
+.br
+.B with
+.RB { \-v | \-\-version }
+.SH DESCRIPTION
+.B with
+starts an interactive shell where all commands are automatically prefixed with the specified prefix. This is useful for tools like git, docker, kubectl, etc., reducing the need to repeatedly type the same prefix.
+.PP
+Once inside the with shell, the terminal title changes to indicate the current prefix, and all output is indented by two spaces. The prompt displays the current prefix in parentheses.
+.SH OPTIONS
+.TP
+.BR \-h ", " \-\-help
+Display help message and exit.
+.TP
+.BR \-v ", " \-\-version
+Display version information and exit.
+.SH EXAMPLES
+.TP
+Start a git session:
+.nf
+$ with git
+== with: git ==
+  ~$ (git) status
+  On branch main
+  ~$ (git) exit
+== exit with: git ==
+.fi
+.TP
+Start a docker session:
+.nf
+$ with docker
+== with: docker ==
+  ~$ (docker) ps
+  CONTAINER ID   IMAGE     COMMAND   ...
+  ~$ (docker) exit
+== exit with: docker ==
+.fi
+.SH EXIT STATUS
+.B with
+exits with status 0 on success.
+.SH AUTHOR
+Written by the with contributors.
+.SH SEE ALSO
+.BR bash (1),
+.BR sh (1)

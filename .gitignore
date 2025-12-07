@@ -1,0 +1,8 @@
+*.toq.md
+*.q.md
+*.swp
+*.swo
+*~
+.DS_Store
+with
+dist/
