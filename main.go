@@ -6,7 +6,6 @@ import (
 	"os"
 	"os/exec"
 	"strings"
-	"syscall"
 )
 
 const version = "1.0.0"
@@ -129,5 +128,4 @@ func setTerminalTitle(title string) {
 	} else {
 		fmt.Printf("\033]0;%s\007", title)
 	}
-	syscall.Kill(syscall.Getpid(), syscall.SIGWINCH)
 }
